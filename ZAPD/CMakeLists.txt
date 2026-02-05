@@ -352,6 +352,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../libultraship/src/resource
     ${CMAKE_CURRENT_SOURCE_DIR}/../../libultraship/include
 	${CMAKE_CURRENT_SOURCE_DIR}/../../ZAPDTR/lib/libgfxd
+	${CMAKE_CURRENT_SOURCE_DIR}/../lib/tinyxml2
 	${PNG_PNG_INCLUDE_DIR}/
 	.
 	)
@@ -480,6 +481,7 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
        )
 elseif(CMAKE_SYSTEM_NAME STREQUAL "CafeOS")
     set(ADDITIONAL_LIBRARY_DEPENDENCIES
+        -Wl,--whole-archive $<TARGET_LINKER_FILE_DIR:OTRExporter>/$<TARGET_LINKER_FILE_NAME:OTRExporter> -Wl,--no-whole-archive
         "libultraship;"
         PNG::PNG
     )
